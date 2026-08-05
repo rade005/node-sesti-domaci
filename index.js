@@ -22,14 +22,13 @@ const server = http.createServer((req, res) => {
 
     if (req.url.startsWith("/api/products")) {
 
-        const jsonPath = path.join(__dirname, "/data", "products.json");
+        const jsonPath = path.join(__dirname, "data", "products.json");
 
         fs.readFile(jsonPath, "utf8", (err, jsonResponse) => {
             if (err) {
                 res.writeHead(404, {"Content-Type": "text/plain"});
                 return res.end("JSON file not found");
             }
-            res.writeHead(200, {"Content-Type": "application/json"});
 
             let response;
 
